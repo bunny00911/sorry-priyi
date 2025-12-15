@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I’m Really Sorry ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  background: radial-gradient(circle at center, #2b002b, #050005);
+  font-family: system-ui, sans-serif;
+}
+
+/* Glass card */
+.card{
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+  border-radius: 24px;
+  padding: 32px;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(255,0,120,0.4);
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform: translateY(30px)}
+  to{opacity:1; transform: translateY(0)}
+}
+
+/* Buttons */
+.btn{
+  background: linear-gradient(135deg,#ff2d95,#ff5bcf);
+  padding:14px 28px;
+  border-radius:999px;
+  color:white;
+  font-weight:bold;
+  margin-top:20px;
+  cursor:pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn:hover{
+  transform: scale(1.06);
+  box-shadow: 0 0 25px rgba(255,80,180,0.8);
+}
+
+/* Steps */
+.step{ display:none; }
+.step.active{ display:block; }
+
+/* Photo */
+.photo{
+  width:220px;
+  height:220px;
+  object-fit:cover;
+  border-radius:22px;
+  margin:20px auto;
+  border:3px solid rgba(255,255,255,0.4);
+  box-shadow: 0 0 30px rgba(255,80,200,0.6);
+  animation: pulse 2.5s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.04)}
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  bottom:-50px;
+  font-size:24px;
+  animation: floatUp 8s linear infinite;
+  opacity:0.8;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(0.6); opacity:0}
+  20%{opacity:1}
+  100%{transform:translateY(-120vh) scale(1.3); opacity:0}
+}
+
+/* Big glowing heart */
+#bigHeart{
+  position:absolute;
+  bottom:-200px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:200px;
+  opacity:0;
+  filter: drop-shadow(0 0 40px #ff3fbf);
+}
+
+@keyframes riseHeart{
+  0%{bottom:-200px; opacity:0; transform:translateX(-50%) scale(0.6)}
+  30%{opacity:1}
+  100%{bottom:120%; opacity:0; transform:translateX(-50%) scale(1.3)}
+}
+</style>
+</head>
+
+<body class="flex items-center justify-center text-white">
+
+<!-- Floating hearts container -->
+<div id="hearts"></div>
+
+<!-- Big heart -->
+<div id="bigHeart">💖</div>
+
+<div class="card">
+
+<!-- STEP 1 -->
+<div class="step active" id="s1">
+  <div class="text-5xl mb-4">💔</div>
+  <h1 class="text-3xl font-bold mb-3">I'm really sorry</h1>
+  <p class="text-gray-300">Kal raat jo hua… wo bilkul sahi nahi tha.</p>
+  <button class="btn" onclick="next(2)">Please read 🙏</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" id="s2">
+  <h1 class="text-2xl font-bold mb-3">I accept my mistake</h1>
+  <p class="text-gray-300">
+    Maine aapko hurt kiya aur mujhe dil se afsos hai.<br><br>
+    Koi excuse nahi — bas ek honest apology.
+  </p>
+  <button class="btn" onclick="next(3)">From my heart ❤️</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="step" id="s3">
+  <h1 class="text-2xl font-bold mb-3">I promise you</h1>
+  <p class="text-gray-300 text-left">
+    • Aapki respect hamesha first hogi<br>
+    • Aap jo bologi, main samajhne ki poori koshish karunga<br>
+    • Aisa kabhi repeat nahi hoga
+  </p>
+  <button class="btn" onclick="next(4)">One last thing 🤍</button>
+</div>
+
+<!-- STEP 4 -->
+<div class="step" id="s4">
+  <div class="text-4xl mb-3">🤍</div>
+  <h1 class="text-2xl font-bold mb-3">Please forgive me</h1>
+  <p class="text-gray-300">
+    Aap mere liye bahut important ho.<br>
+    Main aapko khona nahi chahta.
+  </p>
+  <button class="btn" onclick="next(5)">I mean it 💞</button>
+</div>
+
+<!-- STEP 5 -->
+<div class="step" id="s5">
+  <h1 class="text-3xl font-bold mb-3">I love you so much 💖</h1>
+
+  <!-- 🔴 CHANGE PHOTO NAME HERE -->
+  <img src="girl1.jpg" class="photo">
+
+  <p class="text-gray-300">
+    You mean everything to me.<br>
+    I choose you — always.
+  </p>
+
+  <button class="btn" onclick="finale()">Forever us 💍</button>
+</div>
+
+</div>
+
+<script>
+let current = 1;
+
+function next(n){
+  document.getElementById("s"+current).classList.remove("active");
+  document.getElementById("s"+n).classList.add("active");
+  current = n;
+}
+
+/* Floating hearts */
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.animationDuration = (6 + Math.random()*4) + "s";
+  document.getElementById("hearts").appendChild(heart);
+  setTimeout(()=>heart.remove(),10000);
+}
+setInterval(createHeart,600);
+
+/* Final animation */
+function finale(){
+  const h = document.getElementById("bigHeart");
+  h.style.animation = "riseHeart 5s ease-in-out";
+  h.style.opacity = 1;
+
+  for(let i=0;i<20;i++){
+    setTimeout(createHeart, i*150);
+  }
+}
+</script>
+
+</body>
+</html>
